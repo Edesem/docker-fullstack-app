@@ -10,36 +10,47 @@
 
 */
 
-import { useParams } from "react-router-dom"
-import { getProduct } from "../api/products"
+import { useParams } from "react-router-dom";
+import { getProduct } from "../api/products";
 import { useState, useEffect } from "react";
+import Layout from "./UI/Layout";
+import Card from "./UI/Card";
 
 function ProductView() {
-    const { id } = useParams()
-    const [product, setProduct] = useState({})
+  const { id } = useParams();
+  const [product, setProduct] = useState({});
 
-    useEffect(() => {
-        async function loadProduct() {
-            const data = await getProduct(id)
-            console.log(data)
-            setProduct(data)
-        }
+  useEffect(() => {
+    async function loadProduct() {
+      const data = await getProduct(id);
+      console.log(data);
+      setProduct(data);
+    }
 
-        loadProduct()
-    }, []);
+    loadProduct();
+  }, []);
 
-    return (
-        <div className="mx-auto max-w-4xl rounded-xl bg-gray-900 p-8 shadow-lg">
-            <h1>{product.name}</h1>
-            <h2>{product.description}</h2>
+  return (
+    <Layout>
+      <h1 className="text-4xl font-bold tracking-tight text-zinc-100">
+        {product.name}
+      </h1>
 
-            <div className="text-left pl-5">
-                <p>${product.price}</p>
-                <p>Created at {product.created}</p>
-                <img src={product.photo} alt="" />
-            </div>
-        </div>
-    )
+      <p className="my-2 text-zinc-400">{product.description}</p>
+
+      <Card>
+        <p className="text-lg font-semibold text-zinc-100">
+          Price: ${product.price}
+        </p>
+
+        <img
+          src={product.photo}
+          alt={product.name}
+          className="mt-6 max-h-96 w-full rounded-lg object-cover"
+        />
+      </Card>
+    </Layout>
+  );
 }
 
-export default ProductView
+export default ProductView;
