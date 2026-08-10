@@ -20,14 +20,14 @@ function ProductsList() {
 
   return (
     <Layout>
-      <h1 className="text-4xl font-bold tracking-tight text-zinc-100">
+      <h1 className="font-bold text-zinc-100 text-4xl tracking-tight">
         E-Commerce Store!
       </h1>
 
       <p className="my-2 text-zinc-400">Browse our collection of products.</p>
 
       <button
-        className="rounded-lg bg-green-600 px-4 py-2 font-medium text-white shadow-sm hover:bg-green-700"
+        className="bg-green-600 hover:bg-green-700 shadow-sm px-4 py-2 rounded-lg font-medium text-white"
         onClick={() => {
           fetch(link + "new", {
             method: "POST",
@@ -37,15 +37,15 @@ function ProductsList() {
         <span className="text-white">Create</span>
       </button>
 
-      <h2 className="my-4 text-2xl font-semibold tracking-tight text-zinc-200">
+      <h2 className="my-4 font-semibold text-zinc-200 text-2xl tracking-tight">
         List of Items:
       </h2>
 
-      <ul className="mt-4 space-y-4">
+      <ul className="space-y-4 mt-4">
         {products.map((product) => (
           <li key={product.id}>
-            <Card className="flex items-center justify-between gap-6">
-              <h3 className="text-lg font-semibold text-zinc-100">
+            <Card className="flex justify-between items-center gap-6">
+              <h3 className="font-semibold text-zinc-100 text-lg">
                 {product.name}
               </h3>
 
@@ -55,7 +55,7 @@ function ProductsList() {
 
               <Link
                 to={`/products/${product.id}`}
-                className="shrink-0 rounded-lg bg-zinc-700 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-600"
+                className="bg-zinc-700 hover:bg-zinc-600 px-4 py-2 rounded-lg font-medium text-white text-sm shrink-0"
               >
                 View
               </Link>

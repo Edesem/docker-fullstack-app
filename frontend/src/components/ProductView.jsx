@@ -32,21 +32,21 @@ function ProductView() {
 
   return (
     <Layout>
-      <h1 className="text-4xl font-bold tracking-tight text-zinc-100">
+      <h1 className="font-bold text-zinc-100 text-4xl tracking-tight">
         {product.name}
       </h1>
 
       <p className="my-2 text-zinc-400">{product.description}</p>
 
       <Card>
-        <p className="text-lg font-semibold text-zinc-100">
+        <p className="font-semibold text-zinc-100 text-lg">
           Price: ${product.price}
         </p>
 
         <img
           src={product.photo}
           alt={product.name}
-          className="mt-6 max-h-96 w-full rounded-lg object-cover"
+          className="mt-6 rounded-lg w-full max-h-96 object-cover"
         />
       </Card>
     </Layout>
