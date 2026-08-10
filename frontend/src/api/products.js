@@ -1,4 +1,4 @@
-const link = 'http://127.0.0.1:8000/api/v1/products/'
+const link = 'http://localhost:8000/api/v1/products/'
 
 export async function getProducts() {
     const response = await fetch(link)
@@ -6,7 +6,7 @@ export async function getProducts() {
 }
 
 export async function getProduct(id) {
-    const response = await fetch(link + id)
+    const response = await fetch(link + id + '/')
     return response.json()
 }
 

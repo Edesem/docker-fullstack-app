@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 
 import '../App.css'
 import { getProduct, getProducts } from '../api/products';
+import { Link } from 'react-router-dom';
 
 function ProductsList() {
   const [products, setProducts] = useState([])
@@ -16,36 +17,59 @@ function ProductsList() {
   }, []);
 
   return (
-    <div className='p-6 bg-sky-950 rounded-lg shadow'>
-      <h1>E-Commerce Store!</h1>
+    <div className='min-h-screen bg-zinc-900 px-4 py-10'>
+      <div className='mx-auto max-w-5xl'>
 
-      <button className='ml-4 bg-green-500 rounded-md p-1'
-        onClick={() => {
-          fetch(link + 'new', {
-            method: 'POST'
-          })
-        }}
-      >
-        <span className='text-white'>Create</span>
-      </button>
+        <h1 className='text-4xl font-bold tracking-tight text-zinc-100'>
+          E-Commerce Store!
+        </h1>
 
-      <h2>List of Items:</h2>
-      <ul>
-        {products.map(product => (
-          <li key={product.id} className='grid grid-cols-[180px_1fr_auto] items-center gap-4 text-left pb-4'>
-            <strong>{product.name}</strong>
-            <span className='ml-2'>{product.description}</span>
+        <p className='mt-2 text-zinc-400'>
+          Browse our collection of products.
+        </p>
 
-            <button className='ml-4 bg-gray-400 rounded-md p-1 '
-              onClick={async () => {
-                await getProduct(product.id)
-              }}>
-              <span className='text-black'>View</span>
-            </button>
-          </li>
+        <button className='rounded-lg bg-green-600 px-4 py-2 font-medium text-white shadow-sm hover:bg-green-700'
+          onClick={() => {
+            fetch(link + 'new', {
+              method: 'POST'
+            })
+          }}
+        >
+          <span className='text-white'>Create</span>
+        </button>
 
-        ))}
-      </ul>
+        <h2 className='mt-10 text-2xl font-semibold tracking-tight text-zinc-200'>
+          List of Items:
+        </h2>
+
+        <ul className='mt-4 space-y-4'>
+          {products.map(product => (
+            <li
+              key={product.id}
+              className='flex items-center justify-between gap-6 rounded-xl bg-zinc-800 p-5 shadow-sm ring-1 ring-zinc-700'
+            >
+              <div className='min-w-0'>
+                <h3 className='text-lg font-semibold text-zinc-100'>
+                  {product.name}
+                </h3>
+
+                <p className='mt-1 text-zinc-400'>
+                  {product.description}
+                </p>
+              </div>
+
+              <Link
+                to={`/products/${product.id}`}
+                className='shrink-0 rounded-lg bg-zinc-700 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-600'>
+                  View
+              </Link>
+
+            </li>
+
+          ))}
+        </ul>
+      </div>
+
     </div >
   )
 }
