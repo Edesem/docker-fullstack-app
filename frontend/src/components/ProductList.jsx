@@ -23,23 +23,23 @@ function ProductsList() {
     <Layout>
       <Heading level={1}>E-Commerce Store!</Heading>
 
-      <p className="my-2 text-zinc-400">Browse our collection of products.</p>
+      <p className="my-2 text-zinc-400 text-center">
+        Browse our collection of products.
+      </p>
+
+      <Heading level={3}>List of Items:</Heading>
 
       <Link
         to={"/products/create"}
-        className="bg-green-600 hover:bg-green-700 shadow-sm px-4 py-2.5 rounded-lg font-medium text-white"
+        className="bg-green-600 hover:bg-green-700 shadow-sm px-4 py-2.5 rounded-lg font-medium text-white m m"
       >
         Create
       </Link>
 
-      <h2 className="my-4 font-semibold text-zinc-200 text-2xl tracking-tight">
-        List of Items:
-      </h2>
-
       <ul className="space-y-4 mt-4">
         {products.map((product) => (
           <li key={product.id}>
-            <Card className="flex justify-between items-center gap-6">
+            <Card className="items-center gap-6 grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto]">
               <h3 className="font-semibold text-zinc-100 text-lg">
                 {product.name}
               </h3>

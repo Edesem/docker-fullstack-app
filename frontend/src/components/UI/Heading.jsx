@@ -8,7 +8,9 @@ function Heading({ children, level = 1 }) {
   };
 
   return (
-    <Tag className={`font-bold text-zinc-100 ${sizes[level]} tracking-tight`}>
+    <Tag
+      className={`text-center font-bold text-zinc-100 ${sizes[level]} tracking-tight`}
+    >
       {children}
     </Tag>
   );

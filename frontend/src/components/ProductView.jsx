@@ -30,7 +30,7 @@ function ProductView() {
     <Layout>
       <Heading level={1}>{product.name}</Heading>
 
-      <p className="my-2 text-zinc-400">{product.description}</p>
+      <p className="my-2 text-zinc-400 text-center">{product.description}</p>
 
       <Card>
         <p className="font-semibold text-zinc-100 text-lg">
