@@ -23,7 +23,7 @@ export async function createProduct(product) {
 }
 
 export async function updateProduct(id, product) {
-    const response = await fetch(link + id, {
+    const response = await fetch(link + id + '/', {
         method: 'PATCH',
         headers: {
             "Content-Type": "application/json",

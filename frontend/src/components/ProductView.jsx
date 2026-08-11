@@ -1,5 +1,5 @@
 import { Navigate, useNavigate, useParams } from "react-router-dom";
-import { deleteProduct, getProduct } from "../api/products";
+import { deleteProduct, getProduct, updateProduct } from "../api/products";
 import { useState, useEffect } from "react";
 import Layout from "./UI/Layout";
 import Card from "./UI/Card";
@@ -26,6 +26,10 @@ function ProductView() {
     navigate("/");
   };
 
+  const onUpdate = () => {
+    navigate(`/products/${id}/update`);
+  };
+
   return (
     <Layout>
       <Heading level={1}>{product.name}</Heading>
@@ -43,12 +47,19 @@ function ProductView() {
           className="mt-6 rounded-lg w-full max-h-96 object-cover"
         />
 
-        <div className="flex justify-center mt-5">
+        <div className="flex justify-center gap-3 mt-5">
           <button
             onClick={onDelete}
             className="bg-red-600 hover:bg-red-700 shadow-sm px-4 py-2.5 rounded-lg font-medium text-white"
           >
             Delete
+          </button>
+
+          <button
+            onClick={onUpdate}
+            className="bg-zinc-600 hover:bg-zinc-700 shadow-sm px-4 py-2.5 rounded-lg font-medium text-white"
+          >
+            Update
           </button>
         </div>
       </Card>

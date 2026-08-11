@@ -1,4 +1,4 @@
-function Heading({ children, level = 1 }) {
+function Heading({ children, level = 1, className }) {
   const Tag = `h${level}`;
   const sizes = {
     1: "text-4xl",
@@ -9,7 +9,7 @@ function Heading({ children, level = 1 }) {
 
   return (
     <Tag
-      className={`text-center font-bold text-zinc-100 ${sizes[level]} tracking-tight`}
+      className={`text-center font-bold text-zinc-100 ${sizes[level]} tracking-tight ${className}`}
     >
       {children}
     </Tag>

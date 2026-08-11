@@ -6,6 +6,7 @@ import ProductView from "./components/ProductView";
 import ProductCreate from "./components/ProductCreate";
 
 import "./App.css";
+import ProductUpdate from "./components/ProductUpdate";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
       <Route path="/products" element={<ProductList />} />
       <Route path="/products/:id" element={<ProductView />} />
       <Route path="/products/create" element={<ProductCreate />} />
+      <Route path="/products/:id/update" element={<ProductUpdate />} />
     </Routes>
   );
 }

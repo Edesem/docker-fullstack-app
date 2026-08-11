@@ -14,7 +14,6 @@ function ProductCreate() {
 
   const onSubmit = (event) => {
     event.preventDefault();
-    console.log("test");
 
     createProduct({
       name: productName,
@@ -31,9 +30,7 @@ function ProductCreate() {
 
   return (
     <Layout>
-      <Heading>Create a New Product</Heading>
-
-      <p className="my-2 text-zinc-400">Here is some text</p>
+      <Heading className="mb-2">Create a New Product</Heading>
 
       <form onSubmit={onSubmit}>
         <Input
