@@ -1,5 +1,5 @@
-import { useParams } from "react-router-dom";
-import { getProduct } from "../api/products";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
+import { deleteProduct, getProduct } from "../api/products";
 import { useState, useEffect } from "react";
 import Layout from "./UI/Layout";
 import Card from "./UI/Card";
@@ -8,6 +8,8 @@ import Heading from "./UI/Heading";
 function ProductView() {
   const { id } = useParams();
   const [product, setProduct] = useState({});
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     async function loadProduct() {
@@ -18,6 +20,11 @@ function ProductView() {
 
     loadProduct();
   }, []);
+
+  const onDelete = () => {
+    deleteProduct(id);
+    navigate("/");
+  };
 
   return (
     <Layout>
@@ -35,6 +42,15 @@ function ProductView() {
           alt={product.name}
           className="mt-6 rounded-lg w-full max-h-96 object-cover"
         />
+
+        <div className="flex justify-center mt-5">
+          <button
+            onClick={onDelete}
+            className="bg-red-600 hover:bg-red-700 shadow-sm px-4 py-2.5 rounded-lg font-medium text-white"
+          >
+            Delete
+          </button>
+        </div>
       </Card>
     </Layout>
   );
