@@ -1,0 +1,17 @@
+function Heading({ children, level = 1 }) {
+  const Tag = `h${level}`;
+  const sizes = {
+    1: "text-4xl",
+    2: "text-3xl",
+    3: "text-2xl",
+    4: "text-lg",
+  };
+
+  return (
+    <Tag className={`font-bold text-zinc-100 ${sizes[level]} tracking-tight`}>
+      {children}
+    </Tag>
+  );
+}
+
+export default Heading;

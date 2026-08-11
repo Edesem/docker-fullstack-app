@@ -1,20 +1,9 @@
-/*
-    id = int
-    created = date time
-    name = string
-    description = string
-    price = float
-    sale_start = date time
-    sale_end = date time
-    photo = image
-
-*/
-
 import { useParams } from "react-router-dom";
 import { getProduct } from "../api/products";
 import { useState, useEffect } from "react";
 import Layout from "./UI/Layout";
 import Card from "./UI/Card";
+import Heading from "./UI/Heading";
 
 function ProductView() {
   const { id } = useParams();
@@ -32,9 +21,7 @@ function ProductView() {
 
   return (
     <Layout>
-      <h1 className="font-bold text-zinc-100 text-4xl tracking-tight">
-        {product.name}
-      </h1>
+      <Heading level={1}>{product.name}</Heading>
 
       <p className="my-2 text-zinc-400">{product.description}</p>
 

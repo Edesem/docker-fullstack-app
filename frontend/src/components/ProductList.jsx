@@ -5,6 +5,7 @@ import { getProducts } from "../api/products";
 import { Link } from "react-router-dom";
 import Layout from "./UI/Layout";
 import Card from "./UI/Card";
+import Heading from "./UI/Heading";
 
 function ProductsList() {
   const [products, setProducts] = useState([]);
@@ -20,22 +21,16 @@ function ProductsList() {
 
   return (
     <Layout>
-      <h1 className="font-bold text-zinc-100 text-4xl tracking-tight">
-        E-Commerce Store!
-      </h1>
+      <Heading level={1}>E-Commerce Store!</Heading>
 
       <p className="my-2 text-zinc-400">Browse our collection of products.</p>
 
-      <button
-        className="bg-green-600 hover:bg-green-700 shadow-sm px-4 py-2 rounded-lg font-medium text-white"
-        onClick={() => {
-          fetch(link + "new", {
-            method: "POST",
-          });
-        }}
+      <Link
+        to={"/products/create"}
+        className="bg-green-600 hover:bg-green-700 shadow-sm px-4 py-2.5 rounded-lg font-medium text-white"
       >
-        <span className="text-white">Create</span>
-      </button>
+        Create
+      </Link>
 
       <h2 className="my-4 font-semibold text-zinc-200 text-2xl tracking-tight">
         List of Items:

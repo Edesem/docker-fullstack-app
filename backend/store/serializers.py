@@ -27,8 +27,8 @@ class ProductSerializer(serializers.ModelSerializer):
         help_text='Accepted format is "12:01 PM 16 April 2019"',
         style={'input_type': 'text', 'placeholder': '12:01 AM 28 July 2019'},
     )
-    photo = serializers.ImageField(default=None)
-    warranty = serializers.FileField(write_only=True, default=None)
+    photo = serializers.ImageField(default=None, required=False, allow_null=True)
+    warranty = serializers.FileField(write_only=True, default=None, required=False, allow_null=True)
 
     class Meta:
         model = Product
