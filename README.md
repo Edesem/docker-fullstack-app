@@ -4,102 +4,104 @@ This repository is a small full-stack example application with a Django REST bac
 
 - Backend: Django REST API (backend/)
 - Frontend: React + Vite (frontend/)
+- Database: PostgreSQL
+- Container orchestration: Docker Compose
 
 Repository structure
 
-- [backend/](/Users/edes/Developer/learning/docker-fullstack-app.worktrees/add-readme-file/backend) - Django project and REST API (app: `store`). See [backend/demo/settings.py](/Users/edes/Developer/learning/docker-fullstack-app.worktrees/add-readme-file/backend/demo/settings.py).
-- [frontend/](/Users/edes/Developer/learning/docker-fullstack-app.worktrees/add-readme-file/frontend) - React + Vite frontend. See [frontend/package.json](/Users/edes/Developer/learning/docker-fullstack-app.worktrees/add-readme-file/frontend/package.json).
+- [backend/](/backend/) - Django project and REST API (app: `store`). See [backend/demo/settings.py](/backend/demo/settings.py).
+- [frontend/](/frontend) - React + Vite frontend. See [frontend/package.json](/frontend/package.json).
 
-Overview
+## Overview
 
-The frontend communicates with the backend API at:
+The application is designed to run through Docker Compose.
+
+The frontend is available at:
+
+- http://localhost:5173
+
+The Django backend is available at:
+
+- http://localhost:8000
+
+The products API is available at:
 
 - http://localhost:8000/api/v1/products/
 
-This base URL is used in [frontend/src/api/products.js](/Users/edes/Developer/learning/docker-fullstack-app.worktrees/add-readme-file/frontend/src/api/products.js).
+The backend connects to PostgreSQL through the Docker Compose service name rather than localhost.
 
-The Django backend is configured (by default) to use PostgreSQL. A Compose file for launching a primary and replica PostgreSQL is provided at:
+## Requirements
 
-- [backend/compose.database.yml](/Users/edes/Developer/learning/docker-fullstack-app.worktrees/add-readme-file/backend/compose.database.yml)
+You only need:
 
-Requirements
+- Docker
+- Git
 
-- Python 3.12+ (backend)
-- Node.js (recent LTS) + npm (frontend)
-- Docker & Docker Compose (optional, for running PostgreSQL via the provided compose file)
+You do not need to install Python, Node.js, npm, or PostgreSQL locally to run the application.
 
-Quickstart — development (recommended)
+## Quickstart — development (recommended)
 
-1. Start the database (optional but recommended)
+1. Clone the repository
 
-   From the `backend/` directory you can start the provided PostgreSQL compose stack:
+```
+git clone https://github.com/Edesem/docker-fullstack-app.git
+cd docker-fullstack-app
+```
 
-   cd backend
-   docker compose -f compose.database.yml up -d
+2. Build the application
 
-   This will start a primary Postgres on port 5432 and a replica on 6543 (see the compose file for details).
+```
+make build
+make migrate
+```
 
-2. Backend (Django)
+3. Once the containers are running, open:
 
-   - Option A: Using pip (requirements file generated from poetry)
+- Frontend: http://localhost:5173
+- Backend: http://localhost:8000
+- Products API: http://localhost:8000/api/v1/products/
 
-     cd backend
-     python -m venv .venv
-     source .venv/bin/activate
-     pip install -r requirements-from-poetry.txt
+## Database Migrations
 
-   - Option B: Using poetry
+When you change Django models, create the migration files and apply them:
 
-     cd backend
-     poetry install
+```
+make migrations
+make migrate
+```
 
-   Configure environment variables if you changed the DB settings in the compose file or are using a different DB host/credentials. The defaults (in `demo/settings.py`) are:
+## Development Workflow
 
-   - DATABASE_NAME: shop_db
-   - DATABASE_USER: db_user
-   - DATABASE_PASSWORD: db_password
-   - DATABASE_HOST: 127.0.0.1
-   - DATABASE_PORT: 5432
+The frontend and backend run as development containers.
 
-   Apply migrations and start the development server:
+Source code can be mounted into the containers so changes are picked up automatically by the Django and Vite development servers.
 
-     python manage.py migrate
-     python manage.py runserver 0.0.0.0:8000
+For normal source-code changes, you should not need to rebuild the Docker images.
 
-   Optionally create a superuser:
+Rebuild the containers when changing things such as:
 
-     python manage.py createsuperuser
+- Dockerfile
+- package.json
+- package-lock.json
+- Python dependency files
+- Other files used during the Docker image build
 
-3. Frontend (React + Vite)
+Rebuild and restart with:
 
-   cd frontend
-   npm install
-   npm run dev
+```
+docker compose up --build
+```
 
-   Open the dev server (Vite) in the browser (usually http://localhost:5173). The frontend expects the API at http://localhost:8000 — update [frontend/src/api/products.js] if your backend runs at a different host/port.
+## Notes and tips
 
-Notes and tips
+- **CORS**: The backend settings include CORS allowed origins for Vite's default dev server ports (see `demo/settings.py`). If you host the frontend on a different origin, add it to `CORS_ALLOWED_ORIGINS`.
 
-- CORS: The backend settings include CORS allowed origins for Vite's default dev server ports (see `demo/settings.py`). If you host the frontend on a different origin, add it to `CORS_ALLOWED_ORIGINS`.
+- **Database**: The repository includes a `db.sqlite3` file; however the Django settings are configured for PostgreSQL by default. If you want to use SQLite for quick local testing, update `demo/settings.py` DATABASES accordingly.
 
-- Database: The repository includes a `db.sqlite3` file; however the Django settings are configured for PostgreSQL by default. If you want to use SQLite for quick local testing, update `demo/settings.py` DATABASES accordingly.
-
-- API endpoints: important API routes are defined in [backend/demo/urls.py](/Users/edes/Developer/learning/docker-fullstack-app.worktrees/add-readme-file/backend/demo/urls.py):
+- **API endpoints**: important API routes are defined in [backend/demo/urls.py](/Users/edes/Developer/learning/docker-fullstack-app.worktrees/add-readme-file/backend/demo/urls.py):
   - `GET /api/v1/products/` — list products
   - `POST /api/v1/products/new` — create product
   - `GET|PATCH|DELETE /api/v1/products/<id>/` — retrieve, update, delete
   - `GET /api/v1/products/<id>/stats` — product statistics (demo data)
 
-- Tests: Backend contains `store/tests.py` and Django migrations in `backend/store/migrations/`.
-
-Contributing
-
-Contributions are welcome. Open an issue or submit a PR with a clear description of your changes and the problem they solve.
-
-License
-
-This repository does not include an explicit license file. Add a LICENSE if you want to make the license explicit.
-
-Contact
-
-If anything is unclear or you want help running the project locally, mention the platform and exact commands you ran and paste any error output.
+- **Tests**: Backend contains `store/tests.py` and Django migrations in `backend/store/migrations/`.
