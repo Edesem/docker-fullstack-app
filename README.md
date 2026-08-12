@@ -1,5 +1,35 @@
 # Docker Fullstack App
 
+## Concepts Learned from This Project
+
+#### Django & Django REST Framework
+
+- Completed two LinkedIn Learning courses to build a foundation in Django and Django REST Framework, then reinforced those concepts by applying them in this full-stack project.
+- Learned how to structure a Django project, build REST API endpoints, work with models and migrations, and connect the backend to a frontend application.
+
+#### Poetry for Python Dependency Management
+
+- Learned the different use cases for Poetry, pipx, and pip when managing Python dependencies and development tools.
+- Gained experience managing project dependencies in a more consistent and reproducible way.
+
+#### Docker & Docker Compose
+
+- Learned the fundamentals of Docker, including containers, images, volumes, base images, and Dockerfiles.
+- Learned how to use Docker Compose to orchestrate multiple services, including the Django backend, React frontend, and PostgreSQL database.
+- Built a containerised development environment with source-code mounting and hot reloading for faster development.
+
+#### CORS & Frontend/Backend Communication
+
+- Learned how CORS works and why it is required when a frontend and backend are running on different origins or ports.
+- Configured the Django backend to allow requests from the React/Vite development server.
+
+#### Makefile Automation
+
+- Learned how to use a Makefile to simplify common development commands such as building containers and running database migrations.
+- Improved the developer experience by reducing repetitive commands and making the development workflow faster and more consistent.
+
+## About
+
 This repository is a small full-stack example application with a Django REST backend and a React + Vite frontend (a simple product store/demo).
 
 - Backend: Django REST API (backend/)
