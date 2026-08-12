@@ -5,6 +5,10 @@ services:
       dockerfile: Dockerfile
     ports:
       - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    command: npm run dev -- --host 0.0.0.0
     depends_on:
       - backend
 
@@ -21,6 +25,9 @@ services:
       DATABASE_PORT: 5432    
     ports:
       - 8000:8000
+    volumes:
+      - ./backend:/app
+    command: python manage.py runserver 0.0.0.0:8000
     depends_on:
       db_primary:
         condition: service_healthy
@@ -45,6 +52,7 @@ services:
       -c max_replication_slots=10
       -c hot_standby_feedback=on
     volumes:
+      - postgres_data:/var/lib/postgresql/data
       - ./backend/00_init.sql:/docker-entrypoint-initdb.d/00_init.sql
     healthcheck:  
       test: ["CMD-SHELL", "pg_isready -U db_user -d shop_db"]
@@ -75,3 +83,5 @@ services:
     depends_on:
       - db_primary
 
+volumes:
+  postgres_data:
